@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FStats.Views.Stats"
+             Title="Stats">
+    <ScrollView Padding="0">
+        <VerticalStackLayout Spacing="20">
+
+            <VerticalStackLayout Spacing="0">
+                <!-- Titre en haut -->
+                <Border StrokeThickness="0" 
+                        Padding="0,10,0,10" 
+                        BackgroundColor="{StaticResource Black}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="0" />
+                    </Border.StrokeShape>
+                    <Label Text="Mes stats" 
+                           TextColor="{StaticResource _White}" 
+                           FontSize="22" 
+                           HorizontalTextAlignment="Center" 
+                           VerticalTextAlignment="Center" 
+                           FontAttributes="Bold"
+                           FontFamily="Nexa"/>
+                </Border>
+
+                <!-- Bordure du bas -->
+                <BoxView HeightRequest="1"
+                         Color="{StaticResource _Tertiary}"
+                         Margin="0,0,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- Total de matchs -->
+            <Frame Margin="20,0,20,0" 
+                   BackgroundColor="{StaticResource _Secondary}" 
+                   BorderColor="{StaticResource _Primary}" 
+                   Padding="10" 
+                   CornerRadius="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0" 
+                           Text="Total de matchs" 
+                           FontSize="15" 
+                           HorizontalOptions="StartAndExpand" 
+                           VerticalOptions="Center" 
+                           TextColor="{StaticResource _White}"/>
+                    <Label Grid.Row="1" 
+                           x:Name="totalMatchs" 
+                           FontSize="21" 
+                           HorizontalOptions="End" 
+                           VerticalOptions="Center" 
+                           TextColor="{StaticResource _White}"/>
+                </Grid>
+            </Frame>
+
+            <!-- Ligne de statistiques (Victoires, Nuls, Défaites) -->
+            <Grid ColumnSpacing="10" 
+                  Margin="30,-10,30,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Victoires -->
+                <Frame Grid.Column="0" 
+                       BackgroundColor="#4CAF50" 
+                       BorderColor="{StaticResource _Primary}" 
+                       Padding="10" 
+                       CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label Text="Victoires" 
+                               FontSize="15" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                        <Label x:Name="totalWin" 
+                               FontSize="21" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Nuls -->
+                <Frame Grid.Column="1" 
+                       BackgroundColor="#9E9E9E" 
+                       BorderColor="{StaticResource _Primary}" 
+                       Padding="10" 
+                       CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label Text="Nuls" 
+                               FontSize="15" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                        <Label x:Name="totalNul" 
+                               FontSize="21" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Défaites -->
+                <Frame Grid.Column="2" 
+                       BackgroundColor="#F44336" 
+                       BorderColor="{StaticResource _Primary}" 
+                       Padding="10" 
+                       CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label Text="Défaites" 
+                               FontSize="15" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                        <Label x:Name="totalDef" 
+                               FontSize="21" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- G/A -->
+            <Frame Margin="20,0,20,0" 
+                   BackgroundColor="{StaticResource _Secondary}" 
+                   BorderColor="{StaticResource _Primary}" 
+                   Padding="10" 
+                   CornerRadius="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0" 
+                           Text="G/A" 
+                           FontSize="15" 
+                           HorizontalOptions="StartAndExpand" 
+                           VerticalOptions="Center" 
+                           TextColor="{StaticResource _White}"/>
+                    <Label Grid.Row="1" 
+                           x:Name="totalGA" 
+                           FontSize="21" 
+                           HorizontalOptions="End" 
+                           VerticalOptions="Center" 
+                           TextColor="{StaticResource _White}"/>
+                </Grid>
+            </Frame>
+
+            <!-- Ligne de statistiques (Buts et Passes décisives) -->
+            <Grid ColumnSpacing="10" 
+                  Margin="30,-10, 30, 5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Buts -->
+                <Frame Grid.Column="0" 
+                       BackgroundColor="#2196F3" 
+                       BorderColor="{StaticResource _Primary}" 
+                       Padding="10" 
+                       CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label Text="Buts" 
+                               FontSize="15" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                        <Label x:Name="totalButs" 
+                               FontSize="21" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Passes décisives -->
+                <Frame Grid.Column="1" 
+                       BackgroundColor="#FF9800" 
+                       BorderColor="{StaticResource _Primary}" 
+                       Padding="10" 
+                       CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label Text="Passes dé." 
+                               FontSize="15" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                        <Label x:Name="totalPD" 
+                               FontSize="21" 
+                               HorizontalOptions="Center" 
+                               TextColor="{StaticResource _White}"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <Grid ColumnSpacing="10" 
+                  Margin="20,0, 20, -10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Buts/Match et PD/Match -->
+                <Frame Grid.Column="0" 
+                   BackgroundColor="{StaticResource _White}" 
+                   BorderColor="{StaticResource _Primary}" 
+                   Padding="10" 
+                   CornerRadius="10">
+                    <VerticalStackLayout>
+                         <Label Text="Buts/match" 
+                           FontSize="15" 
+                           HorizontalOptions="Center" 
+                           TextColor="{StaticResource _Primary}"/>
+                            <Label x:Name="totalBM" 
+                           FontSize="21" 
+                           HorizontalOptions="Center" 
+                           TextColor="{StaticResource _Secondary}"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Passes décisives -->
+                <Frame Grid.Column="1" 
+                   BackgroundColor="{StaticResource _White}" 
+                   BorderColor="{StaticResource _Primary}" 
+                   Padding="10" 
+                   CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label Text="PD/Match." 
+                        FontSize="15" 
+                        HorizontalOptions="Center" 
+                        TextColor="{StaticResource _Primary}"/>
+                        <Label x:Name="totalPM" 
+                        FontSize="21" 
+                        HorizontalOptions="Center" 
+                        TextColor="{StaticResource _Secondary}"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <Frame Margin="20,0,20,0" 
+                   BackgroundColor="{StaticResource _White}" 
+                   BorderColor="{StaticResource _Primary}" 
+                   Padding="10" 
+                   CornerRadius="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0" 
+                           Text="Implication buts" 
+                           FontSize="15" 
+                           HorizontalOptions="StartAndExpand" 
+                           VerticalOptions="Center" 
+                           TextColor="{StaticResource _Primary}"/>
+                    <Label Grid.Row="1" 
+                           x:Name="totalImplication" 
+                           FontSize="21" 
+                           HorizontalOptions="End" 
+                           VerticalOptions="Center" 
+                           TextColor="{StaticResource _Secondary}"/>
+                </Grid>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,57 @@
+# ---- .NET / Visual Studio ----
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Bb]in/
+[Oo]bj/
+
+# .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# MAUI / mobile build outputs
+*.aab
+*.ipa
+*.app
+*.dSYM/
+Platforms/Android/bin/
+Platforms/Android/obj/
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Test / coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local databases (generated at runtime)
+*.db
+*.db-shm
+*.db-wal
+
+# NuGet
+*.nupkg
+packages/
+
+# ---- Notes ----
+# The compiled .apk is intentionally NOT committed here.
+# Publish it as a GitHub Release asset instead (see README).
+*.apk

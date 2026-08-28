@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FStats.Views.addMatch"
+             xmlns:data="clr-namespace:FStats.Models"
+             Title="Ajouter un match">
+
+
+    <ScrollView>
+
+        <VerticalStackLayout Spacing="20">
+
+            <VerticalStackLayout Spacing="0">
+                <!-- Titre en haut -->
+                <Border StrokeThickness="0" 
+            Padding="0,10,0,10" 
+            BackgroundColor="{StaticResource Black}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="0" />
+                    </Border.StrokeShape>
+                    <Label Text="Ajouter un match" 
+               TextColor="{StaticResource _White}" 
+               FontSize="22" 
+               HorizontalTextAlignment="Center" 
+               VerticalTextAlignment="Center" 
+               FontAttributes="Bold"
+               FontFamily="Nexa"/>
+                </Border>
+
+                <!-- Bordure du bas -->
+                <BoxView HeightRequest="1"
+                Color="{StaticResource _Tertiary}"
+                Margin="0,0,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- Date and Time -->
+            <Grid ColumnSpacing="-50">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Date" FontSize="Medium" HorizontalOptions="Center"/>
+                    <DatePicker x:Name="Date" HorizontalOptions="Center" FontSize="17"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Heure" FontSize="Medium" HorizontalOptions="Center"/>
+                    <TimePicker x:Name="Time" HorizontalOptions="Center" FontSize="17"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout Spacing="-9" HorizontalOptions="Center" Margin="0,10,0,0">
+                <!-- Première Frame (Titre Score) -->
+                <Frame ZIndex="1"  BackgroundColor="{StaticResource _Secondary}" HorizontalOptions="Fill" Padding="5" WidthRequest="170">
+                    <Label Text="Score" VerticalOptions="Center" HorizontalTextAlignment="Center" FontSize="Large" HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Deuxième Frame (Score des équipes) -->
+                <Frame BackgroundColor="{StaticResource Black}" HorizontalOptions="Fill" Padding="20,15,20,10">
+                    <Grid ColumnSpacing="0" WidthRequest="250" HeightRequest="65">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Your Team" TextColor="#ffc900" FontSize="Medium" HorizontalOptions="Center" />
+                            <Entry x:Name="TeamA" FontSize="17" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" HorizontalOptions="Center" VerticalOptions="Center" Text="0" Placeholder="Score..." Keyboard="Numeric" MaxLength="2"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Opponent" TextColor="#ffc900" FontSize="Medium" HorizontalOptions="Center" />
+                            <Entry x:Name="TeamB" FontSize="17" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" HorizontalOptions="Center" VerticalOptions="Center" Text="0" Placeholder="Score..." Keyboard="Numeric" MaxLength="2"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="-9" HorizontalOptions="Center" Margin="0,5,0,0">
+                <!-- Première Frame (Titre Tes stats) -->
+                <Frame ZIndex="1" BackgroundColor="{StaticResource _Secondary}" HorizontalOptions="Fill" Padding="5" WidthRequest="170">
+                    <Label Text="Tes stats" VerticalOptions="Center" HorizontalTextAlignment="Center" FontSize="Large" HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Deuxième Frame (Buts et Passes décisives) -->
+                <Frame BackgroundColor="{StaticResource Black}" HorizontalOptions="Fill" Padding="20,15,20,10">
+                    <Grid ColumnSpacing="20" WidthRequest="250" HeightRequest="65">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Buts" TextColor="#2196F3" FontSize="Medium" VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Entry x:Name="Nbuts" Text="0" FontSize="18" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" VerticalOptions="Center" HorizontalOptions="Center" Placeholder="Buts..." Keyboard="Numeric" MaxLength="2"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Passes dé." TextColor="#FF9800" FontSize="Medium" VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Entry x:Name="Nbpasses" Text="0" FontSize="18" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" VerticalOptions="Center" HorizontalOptions="Center" Placeholder="Passes..." Keyboard="Numeric" MaxLength="2"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Add Button -->
+            <Button                
+            Text="Ajouter"
+            Padding="15"
+            WidthRequest="292"
+            Margin="20,5,20,0"
+            HorizontalOptions="Fill"
+            Clicked="addMatch_Clicked"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
